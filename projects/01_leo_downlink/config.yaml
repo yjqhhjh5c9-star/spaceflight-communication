@@ -1,0 +1,40 @@
+# 实验 01_leo_downlink 配置
+# 完整字段规范见 configs/SCHEMA.md
+simulation:
+  name: "01_leo_downlink"
+  description: "LEO 下行链路端到端仿真：轨道几何 → 链路预算 → BPSK BER"
+  seed: 42
+  num_trials: 100000
+
+orbit:
+  altitude_km: 550
+  inclination_deg: 53
+  raan_deg: 0
+  # 使卫星在 t≈0 时刻恰好经过地面站上空（教学演示用）
+  mean_anomaly_deg: 40.5
+  gmst0_deg: 265.7
+  epoch_offset_s: 0
+  time_step_s: 10
+
+ground_station:
+  latitude_deg: 31.23        # 上海
+  longitude_deg: 121.47
+  altitude_m: 10
+  min_elevation_deg: 10      # 可见窗口的仰角门限
+
+link_budget:
+  frequency_hz: 2.2e+9       # S 波段（科学计数法指数必须带符号，PyYAML 限制）
+  tx_power_dbm: 33           # 2 W
+  tx_gain_dbi: 10
+  rx_gain_dbi: 25            # 地面站天线
+  system_loss_db: 3
+  noise_temperature_k: 290
+  data_rate_bps: 1.0e+6      # 1 Mbps
+
+channel:
+  model: "awgn"
+  snr_db_range: [0, 2, 4, 6, 8, 10]
+
+waveform:
+  modulation: "bpsk"
+  bits_per_trial: 100000     # 每个 SNR 点的蒙特卡洛比特数

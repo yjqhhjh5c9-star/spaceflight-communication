@@ -1,0 +1,128 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ============================================================
+# MATLAB
+# ============================================================
+*.m~
+*.mat
+*.mexw64
+*.mexw32
+*.mexa64
+*.mexmaci64
+*.slxc
+*.slx.autosave
+slprj/
+Resources/
+codegen/
+
+# ============================================================
+# LaTeX / 论文
+# ============================================================
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.brf
+papers/drafts/**/*.pdf
+
+# ============================================================
+# Standards (large files, copyright-restricted)
+# ============================================================
+standards/**/*
+!standards/**/.gitkeep
+!standards/**/README.md
+!standards/**/index.md
+
+# ============================================================
+# Literature PDFs (large files, copyright-restricted)
+# 只跟踪 notes/ 和 bib/，PDF 本体不进 Git
+# ============================================================
+literature/pdfs/**/*
+!literature/pdfs/**/.gitkeep
+!literature/pdfs/**/README.md
+!literature/pdfs/**/index.md
+
+# ============================================================
+# Data
+# ============================================================
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/synthetic/*
+!data/synthetic/.gitkeep
+
+# ============================================================
+# Experiments — exclude logs, track configs and results
+# ============================================================
+experiments/logs/*
+!experiments/logs/.gitkeep
+
+# ============================================================
+# Trained models (large binary files)
+# ============================================================
+ai_models/trained/*
+!ai_models/trained/.gitkeep
+
+# ============================================================
+# Projects — track configs and code, exclude generated results
+# ============================================================
+projects/*/results/**/*
+!projects/*/results/.gitkeep
+
+# ============================================================
+# MATLAB YAML bridge — exclude intermediate JSON files
+# ============================================================
+matlab/utils/*.json
+
+# ============================================================
+# Jupyter notebooks output (keep .ipynb source)
+# ============================================================
+notebooks/**/*.nbconvert.ipynb
+notebooks/**/output/
+notebooks/**/figures/
+
+# ============================================================
+# OS / IDE
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/settings.json
+
+# ============================================================
+# Environment & Secrets (红线)
+# ============================================================
+.env
+.env.*
+*.secret

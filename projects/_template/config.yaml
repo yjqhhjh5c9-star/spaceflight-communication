@@ -1,0 +1,34 @@
+# 实验配置模板
+# 复制此文件到你的实验目录后修改
+
+simulation:
+  name: "template_experiment"
+  description: ""
+  seed: 42
+  num_trials: 1000
+
+# 轨道参数
+orbit:
+  altitude_km: 550        # LEO
+  inclination_deg: 53
+  constellation: "Walker"
+
+# 链路预算
+link_budget:
+  frequency_hz: 2.0e9     # S-band
+  tx_power_dbm: 30
+  tx_antenna_gain_dbi: 0
+  rx_antenna_gain_dbi: 0
+  system_loss_db: 3
+  margin_db: 3
+
+# 信道
+channel:
+  model: "awgn"           # awgn | rician | rayleigh | itu_p618
+  snr_db_range: [-10, -5, 0, 5, 10, 15, 20]
+
+# 波形
+waveform:
+  modulation: "qpsk"
+  coding: "ldpc"
+  code_rate: 0.5

@@ -1,0 +1,34 @@
+name: spaceflight
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  # 数值计算
+  - numpy>=1.24,<2.0
+  - scipy>=1.10
+  # 数据
+  - h5py>=3.8
+  - pandas>=2.0
+  - pyyaml>=6.0
+  # 绘图
+  - matplotlib>=3.7
+  - seaborn>=0.12
+  # Jupyter
+  - jupyter>=1.0
+  - ipykernel>=6.22
+  # 测试
+  - pytest>=7.3
+  - pytest-cov>=4.0
+  # ML
+  - scikit-learn>=1.2
+  # PyTorch (进入 AI 实验时再启用；建议通过 pip 装 CUDA 版本)
+  # - pytorch>=2.0
+  # TensorFlow
+  # - tensorflow>=2.12
+  # pip 虚拟依赖
+  - pip
+  - pip:
+      # - torch>=2.0
+      # - torchvision>=0.15
